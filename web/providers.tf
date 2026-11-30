@@ -3,6 +3,12 @@ terraform {
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 6.0" }
   }
+  backend "s3" {
+    key          = "web/terraform.tfstate"
+    region       = "ap-southeast-2"
+    use_lockfile = true
+    encrypt      = true
+  }
 }
 provider "aws" {
   region = "ap-southeast-2"

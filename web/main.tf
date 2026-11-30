@@ -23,7 +23,7 @@ resource "aws_security_group" "web" {
   }
   tags = { Name = "foodkart-${var.env}-web-sg" }
 }
-resource "aws_instance" "web" {
+resource "aws_instance" "app" {
   ami                    = data.aws_ami.al2023.id
   instance_type          = var.instance_type
   vpc_security_group_ids = [aws_security_group.web.id]
